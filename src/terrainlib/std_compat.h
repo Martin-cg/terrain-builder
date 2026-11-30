@@ -28,6 +28,8 @@
 
 #include <libassert/assert.hpp>
 
+#include "build_config.h"
+
 // Stand-ins for standard library facilities that a supported standard library lacks or that a supported compiler rejects.
 namespace std_compat {
 
@@ -97,6 +99,7 @@ void assert_disjoint(const std::vector<T, Allocator> &vector, Range &&range) {
         const T *const range_last = range_first + std::ranges::size(range);
         const T *const vector_first = vector.data();
         const T *const vector_last = vector_first + vector.size();
+        ALP_UNUSED(range_last, vector_last);
         DEBUG_ASSERT(range_first == range_last || !std::less{}(range_first, vector_last) || !std::less{}(vector_first, range_last));
     }
 }
