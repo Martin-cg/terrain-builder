@@ -26,6 +26,7 @@
 #include <vector>
 
 #include <fmt/format.h>
+#include <glm/glm.hpp>
 #include <glm/gtx/component_wise.hpp>
 #include <libassert/assert.hpp>
 #include <tbb/concurrent_vector.h>

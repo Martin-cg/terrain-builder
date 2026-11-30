@@ -9,7 +9,7 @@
 #include "error/try.h"
 #include "error/utils.h"
 #include "io/bytes.h"
-#include "type_utils.h"
+#include "type_name.h"
 
 namespace json {
 
