@@ -154,4 +154,33 @@ void append_range(std::vector<T, Allocator> &vector, Range &&range) {
 #endif
 }
 
+namespace detail {
+
+// Stand-in for std::vector::assign_range.
+// `range` and `vector` must not overlap.
+template <typename T, typename Allocator, std::ranges::input_range Range>
+    requires std::convertible_to<std::ranges::range_reference_t<Range>, T> && std::assignable_from<T &, std::ranges::range_reference_t<Range>>
+void assign_range_fallback(std::vector<T, Allocator> &vector, Range &&range) {
+    vector.clear();
+    append_range_fallback(vector, std::forward<Range>(range));
+}
+
+} // namespace detail
+
+// Stand-in for std::vector::assign_range.
+// `range` and `vector` must not overlap.
+template <typename T, typename Allocator, std::ranges::input_range Range>
+    requires std::convertible_to<std::ranges::range_reference_t<Range>, T> && std::assignable_from<T &, std::ranges::range_reference_t<Range>>
+void assign_range(std::vector<T, Allocator> &vector, Range &&range) {
+    // The fallback does not support overlap.
+    detail::assert_disjoint(vector, range);
+
+    // TODO: switch back to std::vector::assign_range once CI no longer builds against libstdc++ 14
+#if defined(__cpp_lib_containers_ranges) && __cpp_lib_containers_ranges >= 202202L
+    vector.assign_range(std::forward<Range>(range));
+#else
+    detail::assign_range_fallback(vector, std::forward<Range>(range));
+#endif
+}
+
 } // namespace std_compat

@@ -16,6 +16,7 @@
 #include "error/Result.h"
 #include "error/utils.h"
 #include "io/serde.h"
+#include "std_compat.h"
 
 #include "bvh/BatchWriter.h"
 #include "bvh/NodeCache.h"
@@ -114,7 +115,7 @@ TEST_CASE("an inner node's view carries its header and children", "[bvh][travers
     std::vector<bvh::Reference> children;
     const auto result = bvh::traverse_tree(cache, root, [&](const bvh::Reference &, const bvh::NodeView &view) {
         header = view.header();
-        children.assign_range(view.children());
+        std_compat::assign_range(children, view.children());
         return false;
     });
 
