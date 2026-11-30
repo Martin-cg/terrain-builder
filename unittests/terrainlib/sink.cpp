@@ -13,7 +13,7 @@ enum class OutputError {
     Rejected,
 };
 
-std::string_view format_as(const OutputError) {
+[[maybe_unused]] std::string_view format_as(const OutputError) {
     return "output rejected";
 }
 
@@ -21,7 +21,7 @@ enum class OtherError {
     Broken,
 };
 
-std::string_view format_as(const OtherError) {
+[[maybe_unused]] std::string_view format_as(const OtherError) {
     return "broken";
 }
 

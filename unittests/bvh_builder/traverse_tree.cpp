@@ -35,7 +35,7 @@ enum class VisitError {
     Rejected,
 };
 
-std::string_view format_as(const VisitError) {
+[[maybe_unused]] std::string_view format_as(const VisitError) {
     return "visit rejected";
 }
 
